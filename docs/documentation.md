@@ -1,3 +1,9 @@
+# World file format (archived)
+
+!!! warning "Archived"
+    This page documents the 2022 Decentralized Metaverse Unity client, which is no longer developed.
+    To build a P2P app today, start from the [home page](index.md) with MistLib.
+
 ## How to set up a world
 ./World/`world name`
 `world name`.yaml

@@ -1,6 +1,12 @@
+# Unity client setup (archived)
+
+!!! warning "Archived"
+    This page documents the 2022 Decentralized Metaverse Unity client, which is no longer developed.
+    To build a P2P app today, start from the [home page](index.md) with MistLib.
+
 [Download](https://github.com/DecentralizedMetaverse/decentralized-metaverse-unity/archive/refs/heads/master.zip)
 
-[GitHub](https://github.com/DecentralizedMetaverse/decentralized-metaverse-unity)
+[GitHub](https://github.com/tik-choco-lab/decentralized-metaverse-unity)
 
 ## Required Assets
 Please import the following assets.

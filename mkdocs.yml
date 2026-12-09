@@ -1,4 +1,18 @@
-site_name: Decentralized Metaverse
+site_name: tik-choco-lab
+site_description: Start here to build peer-to-peer apps with MistLib.
+site_url: https://tik-choco-lab.github.io/website/
+repo_url: https://github.com/tik-choco-lab/website
+edit_uri: ""
+nav:
+    - Home: index.md
+    - Earlier projects:
+        - Overview: legacy.md
+        - Unity client setup: installation.md
+        - World file format: documentation.md
+markdown_extensions:
+    - admonition
+    - attr_list
+    - tables
 theme:
     name: material
     palette:
@@ -32,4 +46,4 @@ theme:
 extra:
     social:
         - icon: fontawesome/brands/github
-          link: https://github.com/DecentralizedMetaverse
+          link: https://github.com/tik-choco-lab
