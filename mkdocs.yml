@@ -5,6 +5,8 @@ repo_url: https://github.com/tik-choco-lab/website
 edit_uri: ""
 nav:
     - Home: index.md
+    - 日本語: ja/index.md
+    - 中文: zh/index.md
     - Earlier projects:
         - Overview: legacy.md
         - Unity client setup: installation.md

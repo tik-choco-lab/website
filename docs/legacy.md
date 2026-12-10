@@ -17,3 +17,12 @@ To start a new app, go back to the [home page](index.md).
 | Platforms | Unity | Browsers, Unity, native apps |
 | Finding peers | Signaling server | Public Nostr relays, no server to run |
 | Recommended for | Existing MistNet projects | New projects |
+
+## Research behind MistLib
+
+The connection design of MistLib grew out of these published studies.
+
+- *分散型メタバースのためのユーザー座標に基づいたピュア型P2Pの接続最適化* (Pure P2P connection optimization based on user coordinates for a distributed metaverse).
+  バーチャル学会 2022. [doi:10.57460/vconf.2022.0_101](https://doi.org/10.57460/vconf.2022.0_101)
+- *Scalable Interconnection between Distributed Metaverse and Physical World*.
+  ICCE-Taiwan 2023. [doi:10.1109/ICCE-Taiwan58799.2023.10226934](https://doi.org/10.1109/ICCE-Taiwan58799.2023.10226934)
