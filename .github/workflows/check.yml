@@ -4,7 +4,7 @@ name: check
 # The weekly run catches releases made in other repositories.
 on:
   push:
-    branches: [develop, master]
+    branches: [develop, main]
   pull_request:
   schedule:
     - cron: "0 0 * * 1"

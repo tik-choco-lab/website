@@ -28,13 +28,13 @@ python3 scripts/check_docs.py          # check internal links (offline) and vers
 python3 scripts/check_docs.py --links  # also check external links
 ```
 
-The `check` workflow runs the last command on every push to `develop` or `master`, on every pull request and every
+The `check` workflow runs the last command on every push to `develop` or `main`, on every pull request and every
 Monday, so a release in another repository that makes a pin stale shows up as a failed run. Links to `mistlib` files
 that exist only on its `develop` branch fail until mistlib publishes them to `main`; publish this site after that.
 
 ## Deploy
 
-GitHub Pages serves `docs/` on `master` (setting: Deploy from a branch, `master`, `/docs`), so merging to `master`
+GitHub Pages serves `docs/` on `main` (setting: Deploy from a branch, `main`, `/docs`), so merging to `main`
 publishes the site.
 
 The Pages source is currently the old `gh-pages` branch. When first publishing this version, maintainers must switch
