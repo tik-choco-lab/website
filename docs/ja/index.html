@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tik-choco-lab</title>
+<meta name="description" content="tik-choco-lab は、ブラウザー、Unity、ネイティブアプリで動く P2P 通信ライブラリ MistLib を開発しています。">
+<link rel="alternate" hreflang="en" href="https://tik-choco-lab.github.io/website/">
+<link rel="alternate" hreflang="ja" href="https://tik-choco-lab.github.io/website/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tik-choco-lab.github.io/website/zh/">
+<link rel="alternate" type="text/plain" href="../llms.txt">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="../assets/logo.png" alt="" width="32" height="32">tik-choco-lab</a>
+<nav>
+<a href="../" lang="en">English</a>
+<a href="./" lang="ja">日本語</a>
+<a href="../zh/" lang="zh-Hans">中文</a>
+<a href="../legacy/" lang="en">Earlier projects</a>
+<a href="https://github.com/tik-choco-lab">GitHub</a>
+</nav>
+</header>
+<main>
+<h1 id="tik-choco-lab">tik-choco-lab</h1>
+<p>tik-choco-lab は、ブラウザー、Unity、ネイティブアプリで動く P2P 通信ライブラリ <strong>MistLib</strong> を開発しています。
+ピアは公開の Nostr リレーで互いを見つけ、WebRTC で直接つながります。
+ゲームサーバーやシグナリングサーバーを用意する必要はありません。</p>
+<p><a class="button primary" href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/tutorial/">ブラウザーで試す</a>
+<a class="button" href="https://github.com/tik-choco-lab/mistlib">ソースと API（GitHub）</a></p>
+<p><a href="../">English</a> · <a href="../zh/">中文</a></p>
+
+<h2 id="start-here-read-try-build">はじめに: 読む → 試す → 作る</h2>
+<div class="table">
+<table>
+<thead>
+<tr><th>段階</th><th>開くもの</th><th>分かること</th></tr>
+</thead>
+<tbody>
+<tr><td>1. 読む</td><td>P2P マルチプレイゲームの作り方: <a href="https://tik-choco.com/ja/p2p-multiplayer-game/">日本語</a> · <a href="https://tik-choco.com/en/p2p-multiplayer-game/">English</a> · <a href="https://tik-choco.com/zh/p2p-multiplayer-game/">中文</a></td><td>ゲームサーバーなしで少人数のブラウザーゲームが動く仕組みと、向かない場合</td></tr>
+<tr><td>2. 試す</td><td><a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/tutorial/">5 分チュートリアル</a>、続けて<a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/game/">共有ボードゲーム</a></td><td>2 つのタブか端末でメッセージを送り合い、同じ盤面で駒を動かす。インストール不要</td></tr>
+<tr><td>3. 作る</td><td>下の<a href="#choose-a-package">パッケージを選ぶ</a></td><td>自分の Web アプリ、Unity プロジェクト、Python ツールに MistLib を組み込む</td></tr>
+</tbody>
+</table>
+</div>
+<p>MistLib は、全員が同じルールで動ける少人数のルームに向いています（協力型のカジュアルゲーム、共有ボード、チャットなど）。
+ランク戦、永続するワールド、公平な判定が必要なゲームには専用サーバーが向いています。</p>
+<p>チュートリアルは日本語と英語です。ボードゲームと P2P マルチプレイの導入ガイドは英語のみです。</p>
+
+<h2 id="choose-a-package">パッケージを選ぶ</h2>
+<p>作るものに合う行を選んでください。</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>作るもの</th><th>使うもの</th><th>最初に読む</th></tr>
+</thead>
+<tbody>
+<tr><td>Web アプリ、ブラウザーゲーム（JavaScript / TypeScript）</td><td>npm パッケージ <a href="https://www.npmjs.com/package/@tik-choco/mistlib-web"><code>@tik-choco/mistlib-web</code></a></td><td><a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/p2p-multiplayer.html">P2P マルチプレイゲームの導入ガイド</a>（英語）、続けて <a href="https://github.com/tik-choco-lab/mistlib-examples/blob/main/wrappers/web/README.ja.md">Web ラッパーの README</a></td></tr>
+<tr><td>ブラウザーとつながる Unity のゲームやアプリ（Unity 6）</td><td><a href="https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/unity">mistlib-examples</a> の Unity ラッパー（エンジン <code>0.8.0-beta.6</code>）</td><td><a href="https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md#unity-とブラウザでメッセージをやり取りする">Unity とブラウザでメッセージをやり取りする</a></td></tr>
+<tr><td>Unity どうしだけでつながるアプリ</td><td><a href="https://github.com/tik-choco-lab/mistlib-unity">mistlib-unity</a>（Unity Package Manager、エンジン <code>0.7.1</code> 同梱）</td><td><a href="https://github.com/tik-choco-lab/mistlib-unity/blob/main/README.ja.md">README</a> のパッケージの選び方とインストール。ブラウザーのチュートリアルやデモとはつながりません</td></tr>
+<tr><td>Python のツールや他のエンジン</td><td><a href="https://github.com/tik-choco-lab/mistlib/releases/latest">mistlib のリリース</a>のネイティブライブラリ。Python ラッパーは <a href="https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/python">mistlib-examples</a></td><td><a href="https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md">mistlib-examples の README</a></td></tr>
+<tr><td>エンジンを直接呼ぶ</td><td>npm パッケージ <a href="https://www.npmjs.com/package/@tik-choco/mistlib"><code>@tik-choco/mistlib</code></a>（WebAssembly）</td><td><a href="https://github.com/tik-choco-lab/mistlib/blob/main/README.ja.md">mistlib の README</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>ピアどうしは同じエンジンのバージョンを読み込んだときだけつながります。チュートリアルとデモは
+<code>@tik-choco/mistlib@0.8.0-beta.6</code> と <code>@tik-choco/mistlib-web@0.3.1-beta.7</code> を使うので、この版に固定して
+（<code>npm install --save-exact</code>）インストールしてください。npm の <code>latest</code> タグの版はこれらとつながりません。
+MistLib はベータ版で、API はまだ安定していません。Unity パッケージは試験版です。
+2 つの Unity パッケージはどちらも <code>com.tik-choco.mistlib</code> という名前なので、1 つだけを入れてください。</p>
+<p>MistLib はオープンソースです。エンジン（<a href="https://github.com/tik-choco-lab/mistlib">mistlib</a>）は MPL-2.0、
+ラッパーとサンプル（<a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a>）は Apache-2.0 です。</p>
+
+<h3 id="run-the-tutorial-from-your-own-copy">手元のコピーでチュートリアルを動かす</h3>
+<p>必要なのは Python 3、最新のブラウザー、インターネット接続だけです。ビルドやアカウントは不要です。</p>
+<ol>
+<li><a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a> をクローンします。</li>
+<li>リポジトリのルートで <code>python3 -m http.server 8000 --bind localhost</code> を実行します。</li>
+<li><code>http://localhost:8000/examples/web/tutorial/</code> を開き、<strong>ルームリンク</strong>で 2 つ目のタブを開きます。</li>
+<li>両方のタブに <code>Connected!</code> と表示されたら、片方から送信し、もう片方から返信します。</li>
+</ol>
+<p>2 台の端末で試す手順を含む詳細は
+<a href="https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md#同じ-pc-の-2-つのタブでメッセージをやり取りする">同じ PC の 2 つのタブでメッセージをやり取りする</a>にあります。</p>
+
+<h2 id="what-has-been-tested">検証済みの範囲</h2>
+<p>測定結果は、測っていない範囲と一緒に公開します。</p>
+<p><strong>1 台の PC での再接続（2026-12-10）。</strong>
+MistLib のネイティブ（Rust）エンジンを使うコマンドラインアプリ <a href="https://github.com/tik-choco/mistl">mistl</a> で、
+1 台の Linux PC 上の 2 つのプロセスを測りました。
+シグナリングには同じ PC 上のリレーを使い、STUN と TURN は使っていません。各項目 10 回の試行です。</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>項目</th><th>修正前</th><th>修正後（中央値）</th></tr>
+</thead>
+<tbody>
+<tr><td>片方のピアを通常の手順で再起動した後、メッセージが再び届くまで</td><td>約 29 秒</td><td>0.11 秒</td></tr>
+<tr><td>片方のピアのネットワークを OFF にして ON に戻した後、メッセージが再び届くまで</td><td>約 24 秒</td><td>0.11 秒</td></tr>
+<tr><td>片方のピアを強制終了して再起動した後、メッセージが再び届くまで</td><td>約 11 秒（10 回中 9 回成功）</td><td>約 11 秒（10 回中 10 回成功）</td></tr>
+</tbody>
+</table>
+</div>
+<p>初回の接続は約 1 秒で、テストメッセージ 200 件はすべて届きました。
+修正は mistl の <code>develop</code> ブランチ（コミット <code>ec15d20</code>）にあり、mistl のリリースにはまだ入っていません。
+詳しくは<a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">測定レポート</a>（英語）を参照してください。</p>
+<p><strong>まだ測っていないもの:</strong> Web と Unity の SDK、2 台の PC、家庭用ルーターと NAT 越え、TURN、
+公開の Nostr リレー、Windows と macOS、3 人以上、長時間の接続。
+この結果が示すのは、1 台の PC 上で再起動後に通信が戻ることです。
+別々の回線にいるプレイヤーがどのくらいの割合でつながるかは、まだ示していません。
+自分の環境で確かめるには、別々の回線につないだ 2 台の端末でチュートリアルを開いてください。</p>
+
+<h2 id="see-it-in-use">使用例</h2>
+<p><a href="https://tik-choco.github.io/tc-home/">TC Home</a> に、MistLib で状態を P2P 共有するブラウザーアプリ
+（TC Space、TC Town、TC Chat など）が並んでいます。これらのアプリは tik-choco が作っています。</p>
+
+<h2 id="products">製品の役割と関係</h2>
+<p>MistLib がエンジンで、ほかの製品はそれを包むか、その上に機能を 1 つ足すものです。
+エンジン以外のライブラリは、アプリに必要な場合だけ使ってください。チュートリアルには不要です。</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>製品</th><th>役割</th><th>依存先</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib">mistlib</a></td><td>エンジン（Rust、WebAssembly、ネイティブの C ABI）。ルーム、ピアの発見、メッセージ、ストレージ、メディア</td><td>—</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a></td><td>Web・Python・Unity のラッパー、チュートリアル、デモ</td><td>mistlib（版を固定）</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-unity">mistlib-unity</a></td><td>Unity どうしだけのプロジェクト向けの Unity パッケージ</td><td>同梱の mistlib <code>0.7.1</code></td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistsign">mistsign</a></td><td>Web アプリ向けの電子署名、信頼、複数人の合意</td><td><a href="https://github.com/tik-choco/mistseed">mistseed</a>。mistlib の接続はアプリが渡す</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistvault">mistvault</a></td><td>TypeScript アプリ向けの、ブラウザーで暗号化する分散保管庫</td><td>接続はアプリが渡す。mistl が保管を担う</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistai">mistai</a></td><td>AI モデルの共有接続と P2P の AI ルーム（チャット、音声）</td><td>接続はアプリが渡す</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-mcp">mistlib-mcp</a></td><td>ブラウザーアプリの機能を MCP ツールとして mistl に公開する</td><td>アプリの既存のノード</td></tr>
+<tr><td><a href="https://github.com/tik-choco/mistl">mistl</a>（tik-choco）</td><td>ネイティブエンジンで動くデスクトップのデーモンと CLI。<code>mistl mcp</code> のゲートウェイが、アプリの公開したツールを手元の AI エージェントに渡す</td><td>mistlib（ネイティブ）</td></tr>
+<tr><td><a href="https://tik-choco-lab.github.io/protocol/">Protocol</a></td><td>tik-choco のアプリ間で共有するデータの取り決め</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="for-ai-agents">AI エージェント向け</h2>
+<p>コーディングエージェントは <a href="../llms.txt">llms.txt</a>（英語）から始められます。上の製品の一覧、インストールのコマンド、
+固定する版、リンクをテキストでまとめています。エンジンの
+<a href="https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt">llms.txt</a> と
+<a href="https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md">Agent Skills</a> は、版の固定、Unity パッケージの選び方、
+最初のメッセージ交換の確かめ方を扱います。
+ブラウザーを使わずに 2 つのピアを確かめるには、mistlib-examples の Python ピアを 2 つ動かします
+（<code>just fetch 0.8.0-beta.6</code> のあと、<code>cli_client.py --remote-relays</code> を 2 つのプロセスで実行）。
+動いているブラウザーアプリの機能をエージェントから呼ぶには、mistlib-mcp でアプリを
+<a href="https://github.com/tik-choco/mistl/blob/main/docs/mcp.md">mistl の MCP ゲートウェイ</a>とペアリングします。</p>
+
+<h2 id="coming-from-mistnet">MistNet を使っていた方へ</h2>
+<p><a href="https://github.com/tik-choco-lab/mistnet">MistNet</a> は以前の Unity 専用ライブラリで、既存のプロジェクト向けに引き続き公開しています。
+MistLib は現在のライブラリで、ブラウザーとネイティブアプリでも動きます。新しいプロジェクトは MistLib で始めてください。
+経緯と MistLib の元になった研究は<a href="../legacy/">これまでのプロジェクト</a>（英語）にあります。</p>
+
+<h2 id="community">コミュニティ</h2>
+<p>途中であきらめた場合も含めて、止まった箇所を <a href="https://discord.gg/QYsED3sB8X">Discord</a> か
+<a href="https://github.com/tik-choco-lab/mistlib-examples/issues">mistlib-examples の Issue</a> で教えてください。
+段階（読む・試す・作る）、ブラウザーか Unity のバージョン、パッケージのバージョンを添えてください。
+エンジンの不具合は <a href="https://github.com/tik-choco-lab/mistlib/issues">mistlib の Issue</a> に報告してください。</p>
+</main>
+<footer>
+<p>tik-choco-lab · <a href="https://github.com/tik-choco-lab/website">Source of this site</a></p>
+</footer>
+</body>
+</html>

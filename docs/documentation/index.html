@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World file format (archived) - tik-choco-lab</title>
+<meta name="description" content="This page documents the 2022 Decentralized Metaverse Unity client, which is no longer developed.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../assets/logo.png" alt="" width="32" height="32">tik-choco-lab</a>
+<nav>
+<a href="../">English</a>
+<a href="../ja/" lang="ja">日本語</a>
+<a href="../zh/" lang="zh-Hans">中文</a>
+<a href="../legacy/">Earlier projects</a>
+<a href="https://github.com/tik-choco-lab">GitHub</a>
+</nav>
+</header>
+<main>
+<h1 id="world-file-format-archived">World file format (archived)</h1>
+<aside class="warning">
+<p><strong>Archived</strong></p>
+<p>This page documents the 2022 Decentralized Metaverse Unity client, which is no longer developed.
+To build a P2P app today, start from the <a href="../">home page</a> with MistLib.</p>
+</aside>
+
+<h2 id="how-to-set-up-a-world">How to set up a world</h2>
+<p>./World/<code>world name</code>
+<code>world name</code>.yaml</p>
+<pre><code class="language-yaml">version: 1.0.0
+updated: 2022-11-25-19-15
+type: world
+id: a55758ea31cd6770c449346dd8d13aa
+name: World1
+objects:
+  0001:
+    file: 'fog.png'
+    type: image
+    position: "-5,5,20"
+    rotation: "0,0,0"
+    scale: "10,10,10"
+    move: false
+    gravity: false
+    parent: ''
+    child: ''
+    custom: ''
+</code></pre>
+<p>Parent-child relationship can be set by setting the id at parent.</p>
+
+<h2 id="available-file-types">Available file types</h2>
+<div class="table">
+<table>
+<thead>
+<tr><th>type</th><th>tag</th></tr>
+</thead>
+<tbody>
+<tr><td>png, jpg</td><td>image</td></tr>
+<tr><td>mp4</td><td>video</td></tr>
+<tr><td>mp3</td><td>audio</td></tr>
+<tr><td>glb</td><td>object</td></tr>
+<tr><td>ys</td><td>script</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table">
+<table>
+<thead>
+<tr><th>type</th><th>tag</th></tr>
+</thead>
+<tbody>
+<tr><td>empty object</td><td>empty</td></tr>
+<tr><td>other world</td><td>world</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="script">Script</h2>
+<p>./World/<code>world name</code>/<code>script name</code>.ys</p>
+
+<h3 id="examples">Examples</h3>
+<pre><code class="language-yaml">~~~省略~~~
+  0002:
+    file: '&lt;script name&gt;.ys'
+    type: script
+    position: "0,0,-0"
+    rotation: "0,0,0"
+    scale: "1.0,1.0,1.0"
+    move: false
+    gravity: false
+    parent: ''
+    child: ''
+    custom: '{"exe": "key", "hint": "F:話す"}'
+~~~省略~~~
+</code></pre>
+
+<h3 id="message-indication">Message indication</h3>
+<pre><code class="language-jsx">say "Hello!"
+say "Name" "Hello!"
+//分行符號 「+」
+say "Name" "Hello!+Where are you from?"
+</code></pre>
+
+<h3 id="variable">Variable</h3>
+<pre><code class="language-jsx">// String
+name = "村人A"
+
+// Integer
+money = 100
+
+// Boolean
+flagA
+flagA = true
+flagA = false
+</code></pre>
+
+<h3 id="conditional-branch">Conditional branch</h3>
+<pre><code class="language-jsx">//==, &lt;, &gt;, &lt;=, &gt;=, and, or
+if flagA
+    say "村人A" "これあげる！"
+
+if gold &gt;= 90
+    say "90以上"
+else if gold &gt;= 10
+    say "10以上"
+else if 0 &lt;= gold and gold &lt; 10
+    say "0以上10未満"
+else
+    say "0未満"
+end
+
+</code></pre>
+
+<h3 id="choice-indication">Choice indication</h3>
+<pre><code class="language-jsx">yesno
+select "title" : "A" "B"
+//or select "A" "B"
+if ret == 0
+    say "...A..."
+else if ret == 1
+    say "...B..."
+else if ret == 2
+    say "...C..."
+end
+</code></pre>
+
+<h3 id="text-indication">Text indication</h3>
+<pre><code class="language-jsx">title "maintitle" "subtitle"
+msg "text"
+</code></pre>
+
+<h3 id="time-control">Time Control</h3>
+<pre><code class="language-jsx">
+//停止
+//wait {秒数}
+wait 2.6
+</code></pre>
+
+<h3 id="object-activeinactive">Object active/inactive</h3>
+<pre><code class="language-jsx">active &lt;id&gt; &lt;true or false&gt;
+
+is_active &lt;id&gt;
+if ret == 1
+   // active
+else
+   // inactive
+end
+</code></pre>
+<p><strong>Examples</strong></p>
+<pre><code class="language-jsx">is_active 330699wfe556wefaw6224e854fb1
+if ret == 0
+   active 330699wfe556wefaw6224e854fb1 true
+else
+   active 330699wfe556wefaw6224e854fb1 false
+end
+</code></pre>
+
+<h3 id="setting-up-object-parent-child-relationships">Setting up object parent-child relationships</h3>
+<p>The child object will be relative to the parent object</p>
+<pre><code class="language-yaml">  330699wfe5566224ede8854fb1:
+    file: logo3.png
+    type: image
+    position: "6,-2,0"
+    rotation: "0,0,0"
+    scale: "1,1,1"
+    &lt;省略&gt;
+    parent: ''
+  330699wfe5566224e854fb1:
+    file: text0.png
+    type: image
+    position: "6,-2,0"
+    rotation: "0,0,0"
+    scale: "1,1,1"
+    &lt;省略&gt;
+    parent: '330699wfe5566224ede8854fb1'
+</code></pre>
+</main>
+<footer>
+<p>tik-choco-lab · <a href="https://github.com/tik-choco-lab/website">Source of this site</a></p>
+</footer>
+</body>
+</html>

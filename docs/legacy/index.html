@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earlier projects - tik-choco-lab</title>
+<meta name="description" content="These projects led to MistLib. They are kept for reference and existing users.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../assets/logo.png" alt="" width="32" height="32">tik-choco-lab</a>
+<nav>
+<a href="../">English</a>
+<a href="../ja/" lang="ja">日本語</a>
+<a href="../zh/" lang="zh-Hans">中文</a>
+<a href="./">Earlier projects</a>
+<a href="https://github.com/tik-choco-lab">GitHub</a>
+</nav>
+</header>
+<main>
+<h1 id="earlier-projects">Earlier projects</h1>
+<p>These projects led to MistLib. They are kept for reference and existing users.
+To start a new app, go back to the <a href="../">home page</a>.</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>Year</th><th>Project</th><th>What it was</th></tr>
+</thead>
+<tbody>
+<tr><td>2022</td><td>Decentralized Metaverse (Unity client)</td><td>A Unity metaverse client with worlds described in YAML files. See <a href="../installation/">Unity client setup</a> and <a href="../documentation/">World file format</a>.</td></tr>
+<tr><td>2023</td><td>fogverse</td><td>A Unity metaverse using WebRTC for real-time communication and IPFS for content.</td></tr>
+<tr><td>2024</td><td><a href="https://github.com/tik-choco-lab/mistnet">MistNet</a></td><td>Real-time communication from fogverse, split into a Unity-only P2P library.</td></tr>
+<tr><td>2024 –</td><td><a href="https://github.com/tik-choco-lab/mistlib">MistLib</a></td><td>Current library. Written in Rust and runs in browsers, Unity, and native apps.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="mistnet-or-mistlib">MistNet or MistLib?</h2>
+<div class="table">
+<table>
+<thead>
+<tr><th></th><th>MistNet</th><th>MistLib</th></tr>
+</thead>
+<tbody>
+<tr><td>Platforms</td><td>Unity</td><td>Browsers, Unity, native apps</td></tr>
+<tr><td>Finding peers</td><td>Signaling server</td><td>Public Nostr relays, no server to run</td></tr>
+<tr><td>Recommended for</td><td>Existing MistNet projects</td><td>New projects</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="research-behind-mistlib">Research behind MistLib</h2>
+<p>The connection design of MistLib grew out of these published studies.</p>
+<ul>
+<li><em>分散型メタバースのためのユーザー座標に基づいたピュア型P2Pの接続最適化</em> (Pure P2P connection optimization based on user coordinates for a distributed metaverse).
+バーチャル学会 2022. <a href="https://doi.org/10.57460/vconf.2022.0_101">doi:10.57460/vconf.2022.0_101</a></li>
+<li><em>Scalable Interconnection between Distributed Metaverse and Physical World</em>.
+ICCE-Taiwan 2023. <a href="https://doi.org/10.1109/ICCE-Taiwan58799.2023.10226934">doi:10.1109/ICCE-Taiwan58799.2023.10226934</a></li>
+</ul>
+</main>
+<footer>
+<p>tik-choco-lab · <a href="https://github.com/tik-choco-lab/website">Source of this site</a></p>
+</footer>
+</body>
+</html>

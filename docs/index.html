@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tik-choco-lab</title>
+<meta name="description" content="Start here to build peer-to-peer apps with MistLib.">
+<link rel="alternate" hreflang="en" href="https://tik-choco-lab.github.io/website/">
+<link rel="alternate" hreflang="ja" href="https://tik-choco-lab.github.io/website/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tik-choco-lab.github.io/website/zh/">
+<link rel="alternate" type="text/plain" href="llms.txt">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="assets/logo.png" alt="" width="32" height="32">tik-choco-lab</a>
+<nav>
+<a href="./" lang="en">English</a>
+<a href="ja/" lang="ja">日本語</a>
+<a href="zh/" lang="zh-Hans">中文</a>
+<a href="legacy/">Earlier projects</a>
+<a href="https://github.com/tik-choco-lab">GitHub</a>
+</nav>
+</header>
+<main>
+<h1 id="tik-choco-lab">tik-choco-lab</h1>
+<p>tik-choco-lab builds <strong>MistLib</strong>, a library for peer-to-peer apps in browsers, Unity, and native programs.
+Peers find each other through public Nostr relays and connect directly over WebRTC.
+You do not need to run a game server or signaling server.</p>
+<p><a class="button primary" href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/tutorial/">Try it in your browser</a>
+<a class="button" href="https://github.com/tik-choco-lab/mistlib">Source and API (GitHub)</a></p>
+<p><a href="ja/">日本語</a> · <a href="zh/">中文</a></p>
+
+<h2 id="start-here-read-try-build">Start here: read, try, build</h2>
+<div class="table">
+<table>
+<thead>
+<tr><th>Step</th><th>Open</th><th>What you get</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Read</td><td>How to build a P2P multiplayer game: <a href="https://tik-choco.com/en/p2p-multiplayer-game/">English</a> · <a href="https://tik-choco.com/ja/p2p-multiplayer-game/">日本語</a> · <a href="https://tik-choco.com/zh/p2p-multiplayer-game/">中文</a></td><td>How a small browser game works without a game server, and when it does not fit</td></tr>
+<tr><td>2. Try</td><td><a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/tutorial/">5-minute tutorial</a>, then the <a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/game/">shared board game</a></td><td>Two tabs or devices exchange messages, then move pieces on one board. Nothing to install</td></tr>
+<tr><td>3. Build</td><td><a href="#choose-a-package">Choose a package</a> below</td><td>MistLib in your own web app, Unity project, or Python tool</td></tr>
+</tbody>
+</table>
+</div>
+<p>MistLib suits small rooms where every player can run the same rules, such as casual co-op games, shared boards, and chat.
+Ranked matches, persistent worlds, and games that need a fair referee are better served by a dedicated server.</p>
+<p>The tutorial is in English and Japanese. The board game and the P2P multiplayer guide are in English.</p>
+
+<h2 id="choose-a-package">Choose a package</h2>
+<p>Pick the row that matches your app.</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>You are building</th><th>Use</th><th>Start here</th></tr>
+</thead>
+<tbody>
+<tr><td>A web app or browser game (JavaScript / TypeScript)</td><td>npm package <a href="https://www.npmjs.com/package/@tik-choco/mistlib-web"><code>@tik-choco/mistlib-web</code></a></td><td><a href="https://tik-choco-lab.github.io/mistlib-examples/examples/web/p2p-multiplayer.html">P2P multiplayer game guide</a>, then the <a href="https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/web#readme">Web wrapper README</a></td></tr>
+<tr><td>A Unity game or app (Unity 6) that talks to browsers</td><td>Unity wrapper in <a href="https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/unity">mistlib-examples</a> (engine <code>0.8.0-beta.6</code>)</td><td><a href="https://github.com/tik-choco-lab/mistlib-examples#exchange-messages-between-unity-and-a-browser">Exchange messages between Unity and a browser</a></td></tr>
+<tr><td>A Unity app whose peers are all Unity</td><td><a href="https://github.com/tik-choco-lab/mistlib-unity">mistlib-unity</a> (Unity Package Manager, bundles engine <code>0.7.1</code>)</td><td><a href="https://github.com/tik-choco-lab/mistlib-unity#which-mistlib-package">Which MistLib package?</a>, then <a href="https://github.com/tik-choco-lab/mistlib-unity#install">Install</a>. It does not connect to the browser tutorial or demos</td></tr>
+<tr><td>A Python tool or another engine</td><td>Native library from <a href="https://github.com/tik-choco-lab/mistlib/releases/latest">mistlib releases</a>; Python wrapper in <a href="https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/python">mistlib-examples</a></td><td><a href="https://github.com/tik-choco-lab/mistlib-examples#readme">mistlib-examples README</a></td></tr>
+<tr><td>Direct calls to the engine</td><td>npm package <a href="https://www.npmjs.com/package/@tik-choco/mistlib"><code>@tik-choco/mistlib</code></a> (WebAssembly)</td><td><a href="https://github.com/tik-choco-lab/mistlib#install">Install</a> in the mistlib README</td></tr>
+</tbody>
+</table>
+</div>
+<p>Peers connect only when they load the same engine version. The tutorial and demos use
+<code>@tik-choco/mistlib@0.8.0-beta.6</code> with <code>@tik-choco/mistlib-web@0.3.1-beta.7</code>, so pin these exact versions
+(<code>npm install --save-exact</code>). The npm <code>latest</code> tags do not connect to them.
+MistLib is in beta and its API is not stable yet. The Unity packages are experimental.
+Install only one of the two Unity packages: both are named <code>com.tik-choco.mistlib</code>.</p>
+<p>MistLib is open source. The engine (<a href="https://github.com/tik-choco-lab/mistlib">mistlib</a>) is licensed under MPL-2.0,
+and the wrappers and samples (<a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a>) under Apache-2.0.</p>
+
+<h3 id="run-the-tutorial-from-your-own-copy">Run the tutorial from your own copy</h3>
+<p>You need Python 3, a current browser, and internet access. No build step or account is required.</p>
+<ol>
+<li>Clone <a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a>.</li>
+<li>From the repository root, run <code>python3 -m http.server 8000 --bind localhost</code>.</li>
+<li>Open <code>http://localhost:8000/examples/web/tutorial/</code> and select <strong>Room link</strong> to open a second tab.</li>
+<li>When both tabs show <code>Connected!</code>, send a message from one tab and reply from the other.</li>
+</ol>
+<p>The full steps, including two devices, are in
+<a href="https://github.com/tik-choco-lab/mistlib-examples#exchange-messages-in-two-tabs-on-one-computer">Exchange messages in two tabs on one computer</a>.</p>
+
+<h2 id="what-has-been-tested">What has been tested</h2>
+<p>We publish measurements together with what they do not cover.</p>
+<p><strong>Reconnection on one machine (2026-12-10).</strong>
+<a href="https://github.com/tik-choco/mistl">mistl</a>, a command-line app built on MistLib's native Rust engine,
+measured two of its processes on one Linux computer.
+Signaling used a relay on the same computer, without STUN or TURN, in 10 trials per item.</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>Item</th><th>Before the fix</th><th>After the fix (median)</th></tr>
+</thead>
+<tbody>
+<tr><td>Message flow resumes after a normal restart of one peer</td><td>about 29 s</td><td>0.11 s</td></tr>
+<tr><td>Message flow resumes after turning one peer's network off and on</td><td>about 24 s</td><td>0.11 s</td></tr>
+<tr><td>Message flow resumes after one peer is force-killed and restarted</td><td>about 11 s (9 of 10 succeeded)</td><td>about 11 s (10 of 10)</td></tr>
+</tbody>
+</table>
+</div>
+<p>First connection took about 1 s, and all 200 test messages were delivered.
+The fix is on mistl's <code>develop</code> branch (commit <code>ec15d20</code>) and is not in a mistl release yet.
+See the <a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">full report</a>.</p>
+<p><strong>Not tested yet:</strong> the Web and Unity SDKs, two computers, home routers and NAT traversal, TURN,
+public Nostr relays, Windows and macOS, more than two peers, and long sessions.
+These results show that recovery after a restart works on one computer.
+They do not show how often players on different networks connect.
+To check your own conditions, run the tutorial on two devices on different networks.</p>
+
+<h2 id="see-it-in-use">See it in use</h2>
+<p><a href="https://tik-choco.github.io/tc-home/">TC Home</a> lists browser apps that share state peer-to-peer with MistLib,
+such as TC Space, TC Town, and TC Chat. These apps are built by tik-choco.</p>
+
+<h2 id="products">Products and how they fit</h2>
+<p>MistLib is the engine. Everything else either wraps it or adds one feature on top.
+Use the libraries below the engine only when your app needs them; the tutorial does not.</p>
+<div class="table">
+<table>
+<thead>
+<tr><th>Product</th><th>Role</th><th>Depends on</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib">mistlib</a></td><td>Engine (Rust, WebAssembly, native C ABI): rooms, peer discovery, messaging, storage, media</td><td>—</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-examples">mistlib-examples</a></td><td>Web, Python and Unity wrappers, the tutorial and the demos</td><td>mistlib, exact version</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-unity">mistlib-unity</a></td><td>Unity package for Unity-only projects</td><td>bundled mistlib <code>0.7.1</code></td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistsign">mistsign</a></td><td>Electronic signatures, trust, and multi-party agreements for web apps</td><td><a href="https://github.com/tik-choco/mistseed">mistseed</a>; mistlib connection passed in by the app</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistvault">mistvault</a></td><td>Browser-encrypted distributed vaults for TypeScript apps</td><td>connection passed in by the app; served by mistl</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistai">mistai</a></td><td>Shared AI model connections and peer-to-peer AI rooms (chat, speech)</td><td>connection passed in by the app</td></tr>
+<tr><td><a href="https://github.com/tik-choco-lab/mistlib-mcp">mistlib-mcp</a></td><td>Expose a browser app's functions as MCP tools to mistl</td><td>the app's existing node</td></tr>
+<tr><td><a href="https://github.com/tik-choco/mistl">mistl</a> (tik-choco)</td><td>Desktop daemon and CLI on the native engine; its <code>mistl mcp</code> gateway gives local AI agents the tools apps publish</td><td>mistlib native</td></tr>
+<tr><td><a href="https://tik-choco-lab.github.io/protocol/">Protocol</a></td><td>Data contracts shared between tik-choco apps</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="for-ai-agents">For AI agents</h2>
+<p>Coding agents can start from <a href="llms.txt">llms.txt</a>, a plain-text index of the products above with
+install commands, pinned versions and links. The engine's own
+<a href="https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt">llms.txt</a> and
+<a href="https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md">Agent Skills</a> cover version pinning,
+the Unity choice, and how to check a first exchange.
+To check two peers without a browser, run two Python peers from mistlib-examples
+(<code>just fetch 0.8.0-beta.6</code>, then <code>cli_client.py --remote-relays</code> in two processes).
+To let an agent call functions of a running browser app, pair the app with
+<a href="https://github.com/tik-choco/mistl/blob/main/docs/mcp.md">mistl's MCP gateway</a> through mistlib-mcp.</p>
+
+<h2 id="coming-from-mistnet">Coming from MistNet?</h2>
+<p><a href="https://github.com/tik-choco-lab/mistnet">MistNet</a> is the earlier Unity-only library and stays available for existing projects.
+MistLib is the current library and also runs in browsers and native apps, so start new projects with MistLib.
+See <a href="legacy/">Earlier projects</a> for the history and the research behind MistLib.</p>
+
+<h2 id="community">Community</h2>
+<p>Tell us where you got stuck, even if you gave up, on <a href="https://discord.gg/QYsED3sB8X">Discord</a>
+or in the issues of <a href="https://github.com/tik-choco-lab/mistlib-examples/issues">mistlib-examples</a>.
+Mention the step (read, try, or build), your browser or Unity version, and the package versions.
+Report engine bugs in <a href="https://github.com/tik-choco-lab/mistlib/issues">mistlib</a>.</p>
+</main>
+<footer>
+<p>tik-choco-lab · <a href="https://github.com/tik-choco-lab/website">Source of this site</a></p>
+</footer>
+</body>
+</html>
