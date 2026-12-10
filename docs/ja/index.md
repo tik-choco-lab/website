@@ -29,12 +29,16 @@ MistLib は、全員が同じルールで動ける少人数のルームに向い
 | 作るもの | 使うもの | 最初に読む |
 | --- | --- | --- |
 | Web アプリ、ブラウザーゲーム（JavaScript / TypeScript） | npm パッケージ [`@tik-choco/mistlib-web`](https://www.npmjs.com/package/@tik-choco/mistlib-web) | [P2P マルチプレイゲームの導入ガイド](https://tik-choco-lab.github.io/mistlib-examples/examples/web/p2p-multiplayer.html)（英語）、続けて [Web ラッパーの README](https://github.com/tik-choco-lab/mistlib-examples/blob/main/wrappers/web/README.ja.md) |
-| Unity のゲームやアプリ（Unity 6） | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（Unity Package Manager） | [インストール](https://github.com/tik-choco-lab/mistlib-unity/blob/main/README.ja.md)、続けて [Unity とブラウザでメッセージをやり取りする](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md#unity-とブラウザでメッセージをやり取りする) |
+| ブラウザーとつながる Unity のゲームやアプリ（Unity 6） | [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/unity) の Unity ラッパー（エンジン `0.8.0-beta.6`） | [Unity とブラウザでメッセージをやり取りする](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md#unity-とブラウザでメッセージをやり取りする) |
+| Unity どうしだけでつながるアプリ | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（Unity Package Manager、エンジン `0.7.1` 同梱） | [README](https://github.com/tik-choco-lab/mistlib-unity/blob/main/README.ja.md) のパッケージの選び方とインストール。ブラウザーのチュートリアルやデモとはつながりません |
 | Python のツールや他のエンジン | [mistlib のリリース](https://github.com/tik-choco-lab/mistlib/releases/latest)のネイティブライブラリ。Python ラッパーは [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/python) | [mistlib-examples の README](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md) |
 | エンジンを直接呼ぶ | npm パッケージ [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib)（WebAssembly） | [mistlib の README](https://github.com/tik-choco-lab/mistlib/blob/main/README.ja.md) |
 
-ピアどうしは同じエンジンのバージョンを読み込んだときだけつながります。インストールするときは、
-Web ラッパーの README に書かれたバージョンに固定してください。MistLib はベータ版で、API はまだ安定していません。Unity パッケージは試験版です。
+ピアどうしは同じエンジンのバージョンを読み込んだときだけつながります。チュートリアルとデモは
+`@tik-choco/mistlib@0.8.0-beta.6` と `@tik-choco/mistlib-web@0.3.1-beta.7` を使うので、この版に固定して
+（`npm install --save-exact`）インストールしてください。npm の `latest` タグの版はこれらとつながりません。
+MistLib はベータ版で、API はまだ安定していません。Unity パッケージは試験版です。
+2 つの Unity パッケージはどちらも `com.tik-choco.mistlib` という名前なので、1 つだけを入れてください。
 
 MistLib はオープンソースです。エンジン（[mistlib](https://github.com/tik-choco-lab/mistlib)）は MPL-2.0、
 ラッパーとサンプル（[mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples)）は Apache-2.0 です。
@@ -81,16 +85,34 @@ MistLib のネイティブ（Rust）エンジンを使うコマンドライン�
 [TC Home](https://tik-choco.github.io/tc-home/) に、MistLib で状態を P2P 共有するブラウザーアプリ
 （TC Space、TC Town、TC Chat など）が並んでいます。これらのアプリは tik-choco が作っています。
 
-## 関連ライブラリ
+## 製品の役割と関係 { #products }
 
-必要な場合だけ使ってください。チュートリアルには不要です。
+MistLib がエンジンで、ほかの製品はそれを包むか、その上に機能を 1 つ足すものです。
+エンジン以外のライブラリは、アプリに必要な場合だけ使ってください。チュートリアルには不要です。
 
-| ライブラリ | 用途 |
-| --- | --- |
-| [mistsign](https://github.com/tik-choco-lab/mistsign) | Web アプリ向けの電子署名、信頼、複数人の合意 |
-| [mistvault](https://github.com/tik-choco-lab/mistvault) | TypeScript アプリ向けの、ブラウザーで暗号化する分散保管庫 |
-| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | ブラウザーアプリの機能を MCP ツールとして mistl に公開する |
-| [Protocol](https://tik-choco-lab.github.io/protocol/) | tik-choco のアプリ間で共有するデータの取り決め |
+| 製品 | 役割 | 依存先 |
+| --- | --- | --- |
+| [mistlib](https://github.com/tik-choco-lab/mistlib) | エンジン（Rust、WebAssembly、ネイティブの C ABI）。ルーム、ピアの発見、メッセージ、ストレージ、メディア | — |
+| [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) | Web・Python・Unity のラッパー、チュートリアル、デモ | mistlib（版を固定） |
+| [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) | Unity どうしだけのプロジェクト向けの Unity パッケージ | 同梱の mistlib `0.7.1` |
+| [mistsign](https://github.com/tik-choco-lab/mistsign) | Web アプリ向けの電子署名、信頼、複数人の合意 | [mistseed](https://github.com/tik-choco/mistseed)。mistlib の接続はアプリが渡す |
+| [mistvault](https://github.com/tik-choco-lab/mistvault) | TypeScript アプリ向けの、ブラウザーで暗号化する分散保管庫 | 接続はアプリが渡す。mistl が保管を担う |
+| [mistai](https://github.com/tik-choco-lab/mistai) | AI モデルの共有接続と P2P の AI ルーム（チャット、音声） | 接続はアプリが渡す |
+| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | ブラウザーアプリの機能を MCP ツールとして mistl に公開する | アプリの既存のノード |
+| [mistl](https://github.com/tik-choco/mistl)（tik-choco） | ネイティブエンジンで動くデスクトップのデーモンと CLI。`mistl mcp` のゲートウェイが、アプリの公開したツールを手元の AI エージェントに渡す | mistlib（ネイティブ） |
+| [Protocol](https://tik-choco-lab.github.io/protocol/) | tik-choco のアプリ間で共有するデータの取り決め | — |
+
+## AI エージェント向け { #for-ai-agents }
+
+コーディングエージェントは [llms.txt](../llms.txt)（英語）から始められます。上の製品の一覧、インストールのコマンド、
+固定する版、リンクをテキストでまとめています。エンジンの
+[llms.txt](https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt) と
+[Agent Skills](https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md) は、版の固定、Unity パッケージの選び方、
+最初のメッセージ交換の確かめ方を扱います。
+ブラウザーを使わずに 2 つのピアを確かめるには、mistlib-examples の Python ピアを 2 つ動かします
+（`just fetch 0.8.0-beta.6` のあと、`cli_client.py --remote-relays` を 2 つのプロセスで実行）。
+動いているブラウザーアプリの機能をエージェントから呼ぶには、mistlib-mcp でアプリを
+[mistl の MCP ゲートウェイ](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md)とペアリングします。
 
 ## MistNet を使っていた方へ
 

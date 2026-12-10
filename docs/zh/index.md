@@ -29,12 +29,16 @@ MistLib 适合所有玩家运行同一套规则的小型房间，例如休闲合
 | 你要开发的是 | 使用 | 从这里开始 |
 | --- | --- | --- |
 | Web 应用或浏览器游戏（JavaScript / TypeScript） | npm 包 [`@tik-choco/mistlib-web`](https://www.npmjs.com/package/@tik-choco/mistlib-web) | [P2P 多人游戏指南](https://tik-choco-lab.github.io/mistlib-examples/examples/web/p2p-multiplayer.html)（英文），然后阅读 [Web 封装的 README](https://github.com/tik-choco-lab/mistlib-examples/blob/main/wrappers/web/README.zh-CN.md) |
-| Unity 游戏或应用（Unity 6） | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（Unity Package Manager） | [安装](https://github.com/tik-choco-lab/mistlib-unity/blob/main/README.zh.md)，然后阅读[在 Unity 和浏览器之间收发消息](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md#在-unity-和浏览器之间收发消息) |
+| 与浏览器互连的 Unity 游戏或应用（Unity 6） | [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/unity) 中的 Unity 封装（引擎 `0.8.0-beta.6`） | [在 Unity 和浏览器之间收发消息](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md#在-unity-和浏览器之间收发消息) |
+| 只在 Unity 之间连接的应用 | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（Unity Package Manager，内置引擎 `0.7.1`） | [README](https://github.com/tik-choco-lab/mistlib-unity/blob/main/README.zh.md) 中的包选择和安装。它无法连接浏览器教程和演示 |
 | Python 工具或其他引擎 | [mistlib 发布页](https://github.com/tik-choco-lab/mistlib/releases/latest)中的原生库。Python 封装位于 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/python) | [mistlib-examples 的 README](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md) |
 | 直接调用引擎 | npm 包 [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib)（WebAssembly） | [mistlib 的 README](https://github.com/tik-choco-lab/mistlib/blob/main/README.zh.md) |
 
-只有加载相同引擎版本的对等端才能互相连接。安装时请固定为 Web 封装 README 中给出的版本。
+只有加载相同引擎版本的对等端才能互相连接。教程和演示使用
+`@tik-choco/mistlib@0.8.0-beta.6` 和 `@tik-choco/mistlib-web@0.3.1-beta.7`，安装时请固定为这些版本
+（`npm install --save-exact`）。npm `latest` 标签的版本无法与它们连接。
 MistLib 处于 beta 阶段，API 尚未稳定。Unity 包为实验版。
+两个 Unity 包都叫 `com.tik-choco.mistlib`，只安装其中一个。
 
 MistLib 是开源软件。引擎（[mistlib](https://github.com/tik-choco-lab/mistlib)）采用 MPL-2.0 许可，
 封装和示例（[mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples)）采用 Apache-2.0 许可。
@@ -81,16 +85,33 @@ MistLib 是开源软件。引擎（[mistlib](https://github.com/tik-choco-lab/mi
 [TC Home](https://tik-choco.github.io/tc-home/) 列出了使用 MistLib 以 P2P 方式共享状态的浏览器应用，
 例如 TC Space、TC Town 和 TC Chat。这些应用由 tik-choco 开发。
 
-## 相关库
+## 产品的作用与关系 { #products }
 
-仅在你的应用需要时使用。教程不需要它们。
+MistLib 是引擎，其他产品要么封装它，要么在它之上增加一项功能。
+引擎以外的库仅在你的应用需要时使用。教程不需要它们。
 
-| 库 | 用途 |
-| --- | --- |
-| [mistsign](https://github.com/tik-choco-lab/mistsign) | 面向 Web 应用的电子签名、信任和多方协议 |
-| [mistvault](https://github.com/tik-choco-lab/mistvault) | 面向 TypeScript 应用、在浏览器中加密的分布式保管库 |
-| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | 将浏览器应用的功能作为 MCP 工具提供给 mistl |
-| [Protocol](https://tik-choco-lab.github.io/protocol/) | tik-choco 应用之间共享的数据约定 |
+| 产品 | 作用 | 依赖 |
+| --- | --- | --- |
+| [mistlib](https://github.com/tik-choco-lab/mistlib) | 引擎（Rust、WebAssembly、原生 C ABI）：房间、对等端发现、消息、存储、媒体 | — |
+| [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) | Web、Python 和 Unity 封装，教程和演示 | mistlib（固定版本） |
+| [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) | 面向纯 Unity 项目的 Unity 包 | 内置 mistlib `0.7.1` |
+| [mistsign](https://github.com/tik-choco-lab/mistsign) | 面向 Web 应用的电子签名、信任和多方协议 | [mistseed](https://github.com/tik-choco/mistseed)；mistlib 连接由应用传入 |
+| [mistvault](https://github.com/tik-choco-lab/mistvault) | 面向 TypeScript 应用、在浏览器中加密的分布式保管库 | 连接由应用传入；由 mistl 负责保管 |
+| [mistai](https://github.com/tik-choco-lab/mistai) | 共享 AI 模型连接和 P2P AI 房间（聊天、语音） | 连接由应用传入 |
+| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | 将浏览器应用的功能作为 MCP 工具提供给 mistl | 应用已有的节点 |
+| [mistl](https://github.com/tik-choco/mistl)（tik-choco） | 基于原生引擎的桌面守护进程和 CLI。其 `mistl mcp` 网关把应用发布的工具交给本地 AI 代理 | mistlib（原生） |
+| [Protocol](https://tik-choco-lab.github.io/protocol/) | tik-choco 应用之间共享的数据约定 | — |
+
+## 面向 AI 代理 { #for-ai-agents }
+
+编程代理可以从 [llms.txt](../llms.txt)（英文）开始。它以纯文本列出上述产品、安装命令、固定的版本和链接。
+引擎自己的 [llms.txt](https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt) 和
+[Agent Skills](https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md) 说明版本固定、Unity 包的选择，
+以及如何确认第一次消息交换。
+不使用浏览器确认两个对等端时，运行 mistlib-examples 中的两个 Python 对等端
+（先执行 `just fetch 0.8.0-beta.6`，再在两个进程中运行 `cli_client.py --remote-relays`）。
+要让代理调用正在运行的浏览器应用的功能，请通过 mistlib-mcp 将应用与
+[mistl 的 MCP 网关](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md)配对。
 
 ## 从 MistNet 迁移？
 

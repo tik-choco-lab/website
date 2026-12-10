@@ -29,12 +29,16 @@ Pick the row that matches your app.
 | You are building | Use | Start here |
 | --- | --- | --- |
 | A web app or browser game (JavaScript / TypeScript) | npm package [`@tik-choco/mistlib-web`](https://www.npmjs.com/package/@tik-choco/mistlib-web) | [P2P multiplayer game guide](https://tik-choco-lab.github.io/mistlib-examples/examples/web/p2p-multiplayer.html), then the [Web wrapper README](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/web#readme) |
-| A Unity game or app (Unity 6) | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) (Unity Package Manager) | [Install](https://github.com/tik-choco-lab/mistlib-unity#install), then [Exchange messages between Unity and a browser](https://github.com/tik-choco-lab/mistlib-examples#exchange-messages-between-unity-and-a-browser) |
+| A Unity game or app (Unity 6) that talks to browsers | Unity wrapper in [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/unity) (engine `0.8.0-beta.6`) | [Exchange messages between Unity and a browser](https://github.com/tik-choco-lab/mistlib-examples#exchange-messages-between-unity-and-a-browser) |
+| A Unity app whose peers are all Unity | [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) (Unity Package Manager, bundles engine `0.7.1`) | [Which MistLib package?](https://github.com/tik-choco-lab/mistlib-unity#which-mistlib-package), then [Install](https://github.com/tik-choco-lab/mistlib-unity#install). It does not connect to the browser tutorial or demos |
 | A Python tool or another engine | Native library from [mistlib releases](https://github.com/tik-choco-lab/mistlib/releases/latest); Python wrapper in [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/tree/main/wrappers/python) | [mistlib-examples README](https://github.com/tik-choco-lab/mistlib-examples#readme) |
-| Direct calls to the engine | npm package [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib) (WebAssembly) | [Usage](https://github.com/tik-choco-lab/mistlib#usage) in the mistlib README |
+| Direct calls to the engine | npm package [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib) (WebAssembly) | [Install](https://github.com/tik-choco-lab/mistlib#install) in the mistlib README |
 
-Peers connect only when they load the same engine version, so pin the versions given in the
-Web wrapper README when you install. MistLib is in beta and its API is not stable yet. The Unity package is experimental.
+Peers connect only when they load the same engine version. The tutorial and demos use
+`@tik-choco/mistlib@0.8.0-beta.6` with `@tik-choco/mistlib-web@0.3.1-beta.7`, so pin these exact versions
+(`npm install --save-exact`). The npm `latest` tags do not connect to them.
+MistLib is in beta and its API is not stable yet. The Unity packages are experimental.
+Install only one of the two Unity packages: both are named `com.tik-choco.mistlib`.
 
 MistLib is open source. The engine ([mistlib](https://github.com/tik-choco-lab/mistlib)) is licensed under MPL-2.0,
 and the wrappers and samples ([mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples)) under Apache-2.0.
@@ -81,16 +85,34 @@ To check your own conditions, run the tutorial on two devices on different netwo
 [TC Home](https://tik-choco.github.io/tc-home/) lists browser apps that share state peer-to-peer with MistLib,
 such as TC Space, TC Town, and TC Chat. These apps are built by tik-choco.
 
-## Related libraries
+## Products and how they fit { #products }
 
-Use these only when your app needs them. They are not required for the tutorial.
+MistLib is the engine. Everything else either wraps it or adds one feature on top.
+Use the libraries below the engine only when your app needs them; the tutorial does not.
 
-| Library | Purpose |
-| --- | --- |
-| [mistsign](https://github.com/tik-choco-lab/mistsign) | Electronic signatures, trust, and multi-party agreements for web apps |
-| [mistvault](https://github.com/tik-choco-lab/mistvault) | Browser-encrypted distributed vaults for TypeScript apps |
-| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | Expose a browser app's functions as MCP tools to mistl |
-| [Protocol](https://tik-choco-lab.github.io/protocol/) | Data contracts shared between tik-choco apps |
+| Product | Role | Depends on |
+| --- | --- | --- |
+| [mistlib](https://github.com/tik-choco-lab/mistlib) | Engine (Rust, WebAssembly, native C ABI): rooms, peer discovery, messaging, storage, media | — |
+| [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) | Web, Python and Unity wrappers, the tutorial and the demos | mistlib, exact version |
+| [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) | Unity package for Unity-only projects | bundled mistlib `0.7.1` |
+| [mistsign](https://github.com/tik-choco-lab/mistsign) | Electronic signatures, trust, and multi-party agreements for web apps | [mistseed](https://github.com/tik-choco/mistseed); mistlib connection passed in by the app |
+| [mistvault](https://github.com/tik-choco-lab/mistvault) | Browser-encrypted distributed vaults for TypeScript apps | connection passed in by the app; served by mistl |
+| [mistai](https://github.com/tik-choco-lab/mistai) | Shared AI model connections and peer-to-peer AI rooms (chat, speech) | connection passed in by the app |
+| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | Expose a browser app's functions as MCP tools to mistl | the app's existing node |
+| [mistl](https://github.com/tik-choco/mistl) (tik-choco) | Desktop daemon and CLI on the native engine; its `mistl mcp` gateway gives local AI agents the tools apps publish | mistlib native |
+| [Protocol](https://tik-choco-lab.github.io/protocol/) | Data contracts shared between tik-choco apps | — |
+
+## For AI agents { #for-ai-agents }
+
+Coding agents can start from [llms.txt](llms.txt), a plain-text index of the products above with
+install commands, pinned versions and links. The engine's own
+[llms.txt](https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt) and
+[Agent Skills](https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md) cover version pinning,
+the Unity choice, and how to check a first exchange.
+To check two peers without a browser, run two Python peers from mistlib-examples
+(`just fetch 0.8.0-beta.6`, then `cli_client.py --remote-relays` in two processes).
+To let an agent call functions of a running browser app, pair the app with
+[mistl's MCP gateway](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md) through mistlib-mcp.
 
 ## Coming from MistNet?
 

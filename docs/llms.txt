@@ -1,0 +1,58 @@
+# tik-choco-lab
+
+> tik-choco-lab builds MistLib, an open-source peer-to-peer library for browsers, Unity and native programs, and small libraries on top of it. Peers find each other through Nostr relays and connect directly over WebRTC, so apps need no game or signaling server. Everything is beta: pin one exact version on every peer.
+
+This file is the organization-wide index. Each product keeps its own instructions; follow the links instead of copying them. Version facts are as of 2026-12-10. The source of truth for versions is [mistlib COMPATIBILITY.md](https://github.com/tik-choco-lab/mistlib/blob/main/COMPATIBILITY.md).
+
+## Choose a product
+
+- To send messages, game state or files between browsers, Unity or native peers: MistLib. Browser apps use `@tik-choco/mistlib-web@0.3.1-beta.7` with `@tik-choco/mistlib@0.8.0-beta.6`; the hosted tutorial and demos use this pair.
+- To connect Unity to a browser: the Unity wrapper in mistlib-examples (engine `0.8.0-beta.6`). The separate mistlib-unity package bundles engine `0.7.1` and does not connect to the browser demos.
+- To script peers from Python or another engine: the native library from mistlib releases and the Python wrapper in mistlib-examples.
+- For signatures, encrypted vaults, shared AI models, or exposing a browser app's functions as MCP tools: mistsign, mistvault, mistai, mistlib-mcp (below).
+- For a server-authoritative or ranked game, a persistent world, or strong anti-cheat: none of these. Use a dedicated server.
+
+## Products
+
+| Product | Role | Depends on | Install |
+| --- | --- | --- | --- |
+| [mistlib](https://github.com/tik-choco-lab/mistlib) | Rust engine: rooms, peer discovery over Nostr, WebRTC (and ICE+QUIC native) messaging, content-addressed storage, media | — | npm `@tik-choco/mistlib` (Wasm), native `.so`/`.dll`/`.dylib` and C ABI from releases. MPL-2.0 |
+| [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) | Web, Python and Unity wrappers, tutorial, game demo, peer evaluation scripts | mistlib (exact version) | npm `@tik-choco/mistlib-web`; Python and Unity wrappers from the repository. Apache-2.0 |
+| [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) | Experimental Unity Package Manager package with a C# API | bundled mistlib `0.7.1` | Git URL in Unity Package Manager |
+| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | SDK for a browser app to publish its own functions as MCP tools to mistl | none at runtime (uses the app's shared node) | npm `@tik-choco/mistlib-mcp` |
+| [mistsign](https://github.com/tik-choco-lab/mistsign) | Electronic signatures, trust evaluation, multi-party agreements | `@tik-choco/mistseed`; mistlib transport is injected | npm `@tik-choco/mistsign` |
+| [mistvault](https://github.com/tik-choco-lab/mistvault) | Browser-encrypted distributed vaults (`tc-escrow v1`, served by mistl) | transport is injected | npm `@tik-choco/mistvault` |
+| [mistai](https://github.com/tik-choco-lab/mistai) | Shared LLM connections and peer-to-peer AI rooms (chat, TTS, STT) | transport is injected | npm `@tik-choco/mistai` |
+| [protocol](https://tik-choco-lab.github.io/protocol/) | Data contracts and packet definitions shared between tik-choco apps | — | Read only |
+| [mistnet](https://github.com/tik-choco-lab/mistnet) | Earlier Unity-only library with its own signaling server. Existing projects only | — | Unity Package Manager |
+
+Related projects in the [tik-choco](https://github.com/tik-choco) organization:
+
+- [mistl](https://github.com/tik-choco/mistl): a desktop daemon and CLI built on the native engine. It relays chat, storage and vaults, and runs an MCP stdio gateway (`mistl mcp`) that gives local MCP clients the tools browser apps publish with mistlib-mcp.
+- [mistseed](https://github.com/tik-choco/mistseed): headless app foundation (shared node, signaling, DID identity) used by tik-choco apps, on `@tik-choco/mistlib-web`.
+
+## For coding agents
+
+- [mistlib llms.txt](https://github.com/tik-choco-lab/mistlib/blob/main/llms.txt): engine install paths, main API, verified scope.
+- [mistlib-examples llms.txt](https://tik-choco-lab.github.io/mistlib-examples/llms.txt): Web wrapper, Unity-to-browser and Python entry points.
+- [Agent Skills](https://github.com/tik-choco-lab/mistlib/blob/main/skills/README.md): `mistlib-getting-started` and `mistlib-unity` skills (SKILL.md) for version pinning and checking a first exchange.
+- [API and configuration](https://github.com/tik-choco-lab/mistlib/blob/main/README.md#api), [Web wrapper API](https://github.com/tik-choco-lab/mistlib-examples/blob/main/wrappers/web/README.md), [Python wrapper](https://github.com/tik-choco-lab/mistlib-examples/blob/main/wrappers/python/README.md).
+- [mistl CLI reference](https://github.com/tik-choco/mistl/blob/main/docs/cli.md) and [MCP gateway](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md).
+
+## Check a first exchange without a browser
+
+1. Clone mistlib-examples and run `just fetch 0.8.0-beta.6` at its root (needs `gh` and `unzip`). It places the native engine in `target/release/`.
+2. Run two Python peers from the repository root, each in its own process: `python examples/python/cli_client.py --remote-relays --id peer-1 --room my-room --invite-code my-code`, then the same with `--id peer-2`.
+3. Each prints `Connected to <peer id>`. Send text with `MistNode.send_message(peer_id, payload, delivery=DELIVERY_RELIABLE, room=room)` from the Python wrapper and receive it as `EVENT_RAW`.
+
+`--remote-relays` uses the engine's public relay list. Without it the Python samples use a local relay on `ws://127.0.0.1:7777`. One `MistNode` runs per process. For repeated loopback measurements, `just peer-eval` in mistlib-examples drives native and browser peers.
+
+## Verified scope
+
+Published measurements cover two peers on one Linux computer over loopback. Two devices, NAT, TURN, Windows, macOS, the Unity Editor and long sessions are not verified. Rejoining with the same node ID delays the first messages by about 8 seconds in released versions; use a new node ID per join. See [mistlib CONNECTIVITY.md](https://github.com/tik-choco-lab/mistlib/blob/main/CONNECTIVITY.md).
+
+## Optional
+
+- [Organization site](https://tik-choco-lab.github.io/website/): the same product map for people, in English, Japanese and Chinese.
+- [Five-minute tutorial](https://tik-choco-lab.github.io/mistlib-examples/examples/web/tutorial/) and [game demo](https://tik-choco-lab.github.io/mistlib-examples/examples/web/game/): hosted pages on engine `0.8.0-beta.6`.
+- [Issues](https://github.com/tik-choco-lab/mistlib/issues) for engine bugs; [mistlib-examples issues](https://github.com/tik-choco-lab/mistlib-examples/issues) for setup problems.
