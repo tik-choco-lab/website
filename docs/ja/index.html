@@ -86,29 +86,29 @@ MistLib はベータ版で、API はまだ安定していません。Unity パ�
 
 <h2 id="what-has-been-tested">検証済みの範囲</h2>
 <p>測定結果は、測っていない範囲と一緒に公開します。</p>
-<p><strong>1 台の PC での再接続（2026-12-10）。</strong>
-MistLib のネイティブ（Rust）エンジンを使うコマンドラインアプリ <a href="https://github.com/tik-choco/mistl">mistl</a> で、
-1 台の Linux PC 上の 2 つのプロセスを測りました。
-シグナリングには同じ PC 上のリレーを使い、STUN と TURN は使っていません。各項目 10 回の試行です。</p>
-<div class="table">
-<table>
-<thead>
-<tr><th>項目</th><th>修正前</th><th>修正後（中央値）</th></tr>
-</thead>
-<tbody>
-<tr><td>片方のピアを通常の手順で再起動した後、メッセージが再び届くまで</td><td>約 29 秒</td><td>0.11 秒</td></tr>
-<tr><td>片方のピアのネットワークを OFF にして ON に戻した後、メッセージが再び届くまで</td><td>約 24 秒</td><td>0.11 秒</td></tr>
-<tr><td>片方のピアを強制終了して再起動した後、メッセージが再び届くまで</td><td>約 11 秒（10 回中 9 回成功）</td><td>約 11 秒（10 回中 10 回成功）</td></tr>
-</tbody>
-</table>
-</div>
-<p>初回の接続は約 1 秒で、テストメッセージ 200 件はすべて届きました。
-修正は mistl の <code>develop</code> ブランチ（コミット <code>ec15d20</code>）にあり、mistl のリリースにはまだ入っていません。
-詳しくは<a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">測定レポート</a>（英語）を参照してください。</p>
-<p><strong>まだ測っていないもの:</strong> Web と Unity の SDK、2 台の PC、家庭用ルーターと NAT 越え、TURN、
-公開の Nostr リレー、Windows と macOS、3 人以上、長時間の接続。
-この結果が示すのは、1 台の PC 上で再起動後に通信が戻ることです。
-別々の回線にいるプレイヤーがどのくらいの割合でつながるかは、まだ示していません。
+<p><strong>1 台の PC でのエンジン検証（2026-12-10）。</strong>
+<a href="https://github.com/tik-choco-lab/mistlib">mistlib</a> で、1 台の Linux（x86_64）PC 上の 2 つのピアを測りました。
+対象はブラウザーのピア（エンジンの Wasm を動かすヘッドレス Chromium）と、ネイティブのピア（リリース版のライブラリを Python から呼び出したもの。Unity ラッパーと同じ C ABI）です。
+4 通りの組み合わせ（ネイティブ–ネイティブ、ブラウザー–ブラウザー、ブラウザー–ネイティブ、ネイティブ–ブラウザー）を、リリース版の <code>0.8.0-beta.6</code> と <code>0.7.3</code>（<code>0.7.1</code> はネイティブのみ）で、版と組み合わせごとに 10 回ずつ試しました。
+シグナリングには同じ PC 上の Nostr リレーを使い、STUN と TURN は使っていません。パケットは PC の外に出ていません。
+各試行では、初回接続、双方向 16 件のメッセージ送受信（内容と順序を確認）、退出と再参加、同じノード ID でのプロセス再起動、クラッシュ検知を確かめました。</p>
+<ul>
+<li>実行した全 910 ステップが通過しました（910 / 910）。</li>
+<li><code>0.8.0-beta.6</code> の初回接続（中央値）は、ブラウザーどうしとブラウザー–ネイティブ間で約 0.5〜0.6 秒、ネイティブ側がオファーを出す場合（ネイティブ–ブラウザー）は約 1.6 秒でした。</li>
+<li>リリース済みのすべての版（<code>0.7.1</code>、<code>0.7.3</code>、<code>0.8.0-beta.6</code>）で、ピアがルームを退出して再参加したあとや、同じノード ID でプロセスを再起動したあと、そのピアへの最初のメッセージが 8〜9 秒遅れて届きます。<code>PeerConnected</code> が先に発火するため、<code>PeerConnected</code> で送信するアプリではこの遅延が見えます。回避策は、参加のたびに新しいノード ID を使うことです。修正は mistlib の <code>develop</code> ブランチにあり、まだリリースされていません（修正後は再参加後の到達が 3〜50 ms）。</li>
+<li>クラッシュして戻らないピアは、8〜14 秒後に <code>PeerDisconnected</code> として通知されます。</li>
+</ul>
+<p>詳しくは<a href="https://github.com/tik-choco-lab/mistlib/blob/main/CONNECTIVITY.md">測定結果の全文</a>（英語）を参照してください。</p>
+<p><strong>アプリ独自の測定（mistl）。</strong>
+ネイティブエンジンを使うコマンドラインアプリ <a href="https://github.com/tik-choco/mistl">mistl</a> は、1 台の PC 上の 2 つのデーモン間で自身の再接続を測りました。
+<code>develop</code> ブランチ（コミット <code>ec15d20</code>、未リリース）で、通常再起動後の中央値は約 29 秒から 0.11 秒に、ネットワークの OFF / ON 後は約 24 秒から 0.11 秒になりました。
+これは mistl 自身の認証・確認応答レイヤーを測ったもので、MistLib SDK の結果ではありません。
+詳しくは <a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">mistl の測定レポート</a>（英語）を参照してください。</p>
+<p><strong>まだ測っていないもの:</strong> <code>@tik-choco/mistlib-web</code> ラッパー自体（測ったのはエンジンの Wasm）、
+Unity パッケージ（Unity エディターとプレイヤー）、2 台の PC、家庭用ルーターと NAT 越え、STUN と TURN、
+公開の Nostr リレー、Windows と macOS、Chromium 以外のブラウザー（Firefox、Safari、モバイルブラウザー）、
+異なるエンジン版のピアどうし、パケット損失、リレーの停止、3 人以上、長時間の接続。
+この結果が示すのは 1 台の PC 上での動作であり、別々の回線にいるプレイヤーがどのくらいの割合でつながるかは示していません。
 自分の環境で確かめるには、別々の回線につないだ 2 台の端末でチュートリアルを開いてください。</p>
 
 <h2 id="see-it-in-use">使用例</h2>
@@ -145,6 +145,7 @@ MistLib のネイティブ（Rust）エンジンを使うコマンドライン�
 最初のメッセージ交換の確かめ方を扱います。
 ブラウザーを使わずに 2 つのピアを確かめるには、mistlib-examples の Python ピアを 2 つ動かします
 （<code>just fetch 0.8.0-beta.6</code> のあと、<code>cli_client.py --remote-relays</code> を 2 つのプロセスで実行）。
+<code>--remote-relays</code> は公開の Nostr リレーを使うため、測定済みの範囲外です。
 動いているブラウザーアプリの機能をエージェントから呼ぶには、mistlib-mcp でアプリを
 <a href="https://github.com/tik-choco/mistl/blob/main/docs/mcp.md">mistl の MCP ゲートウェイ</a>とペアリングします。</p>
 

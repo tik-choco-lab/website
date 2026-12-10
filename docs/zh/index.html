@@ -86,29 +86,30 @@ MistLib 处于 beta 阶段，API 尚未稳定。Unity 包为实验版。
 
 <h2 id="what-has-been-tested">已验证的范围</h2>
 <p>我们公开测量结果时，会同时说明没有测量的范围。</p>
-<p><strong>单台电脑上的重新连接（2026-12-10）。</strong>
-在使用 MistLib 原生（Rust）引擎的命令行应用 <a href="https://github.com/tik-choco/mistl">mistl</a> 中，
-测量了同一台 Linux 电脑上的两个进程。
-信令使用同一台电脑上的中继，未使用 STUN 和 TURN。每项试验 10 次。</p>
-<div class="table">
-<table>
-<thead>
-<tr><th>项目</th><th>修复前</th><th>修复后（中位数）</th></tr>
-</thead>
-<tbody>
-<tr><td>一方对等端正常重启后，消息恢复送达</td><td>约 29 秒</td><td>0.11 秒</td></tr>
-<tr><td>一方对等端关闭网络再打开后，消息恢复送达</td><td>约 24 秒</td><td>0.11 秒</td></tr>
-<tr><td>一方对等端被强制终止并重启后，消息恢复送达</td><td>约 11 秒（10 次中成功 9 次）</td><td>约 11 秒（10 次中成功 10 次）</td></tr>
-</tbody>
-</table>
-</div>
-<p>首次连接约 1 秒，200 条测试消息全部送达。
-该修复位于 mistl 的 <code>develop</code> 分支（提交 <code>ec15d20</code>），尚未包含在 mistl 的发布版本中。
-详见<a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">测量报告</a>（英文）。</p>
-<p><strong>尚未测量：</strong> Web 和 Unity SDK、两台电脑、家用路由器与 NAT 穿透、TURN、
-公共 Nostr 中继、Windows 和 macOS、三个以上的对等端，以及长时间连接。
-这些结果说明的是：在单台电脑上，重启后通信能够恢复。
-它们尚不能说明处于不同网络的玩家能以多高的比例连接成功。
+<p><strong>单台电脑上的引擎验证（2026-12-10）。</strong>
+<a href="https://github.com/tik-choco-lab/mistlib">mistlib</a> 测量了同一台 Linux（x86_64）电脑上的两个对等端：
+浏览器对等端（运行引擎 Wasm 的无头 Chromium）和原生对等端（通过 Python 调用发布版原生库，与 Unity 封装使用相同的 C ABI）。
+测试覆盖全部四种组合（原生–原生、浏览器–浏览器、浏览器–原生、原生–浏览器），
+运行在已发布的 <code>0.8.0-beta.6</code> 和 <code>0.7.3</code> 版本上（<code>0.7.1</code> 仅测原生），每个版本与组合各试验 10 次。
+信令使用同一台电脑上的 Nostr 中继，未使用 STUN 或 TURN，没有数据包离开这台电脑。
+每次试验检查首次连接、双向各 16 条消息收发（校验内容与顺序）、离开后重新加入、使用同一节点 ID 重启进程，以及崩溃检测。</p>
+<ul>
+<li>已执行的 910 个步骤全部通过（910 / 910）。</li>
+<li>在 <code>0.8.0-beta.6</code> 上，首次连接中位数在浏览器之间以及浏览器与原生之间约为 0.5–0.6 秒；当由原生端发起 offer 时（原生–浏览器），约为 1.6 秒。</li>
+<li>在所有已发布版本（<code>0.7.1</code>、<code>0.7.3</code>、<code>0.8.0-beta.6</code>）中，对等端离开房间后重新加入，或使用同一节点 ID 重启进程后，发往它的首批消息会延迟 8–9 秒送达。由于 <code>PeerConnected</code> 会先触发，在 <code>PeerConnected</code> 时发送消息的应用会遇到这一延迟。规避方法：每次加入时使用新的节点 ID。修复位于 mistlib 的 <code>develop</code> 分支，尚未发布（修复后重新加入的消息送达为 3–50 毫秒）。</li>
+<li>崩溃且未恢复的对等端会在 8–14 秒后报告为 <code>PeerDisconnected</code>。</li>
+</ul>
+<p>详见<a href="https://github.com/tik-choco-lab/mistlib/blob/main/CONNECTIVITY.md">完整测量结果</a>（英文）。</p>
+<p><strong>独立应用的测量（mistl）。</strong>
+基于原生引擎的命令行应用 <a href="https://github.com/tik-choco/mistl">mistl</a> 在单台电脑的两个守护进程间测量了自身的重新连接：
+在其 <code>develop</code> 分支（提交 <code>ec15d20</code>，尚未发布）上，正常重启后的中位数从约 29 秒降到 0.11 秒，关闭并重新打开网络后从约 24 秒降到 0.11 秒。
+这测量的是 mistl 自身的认证与确认层，而不是 MistLib SDK 的结果。
+详见 <a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">mistl 测量报告</a>（英文）。</p>
+<p><strong>尚未测量：</strong> <code>@tik-choco/mistlib-web</code> 封装本身（测试对象是引擎 Wasm，而非封装）、
+Unity 包（Unity 编辑器和 Player）、两台电脑、家用路由器与 NAT 穿透、STUN 或 TURN、
+公共 Nostr 中继、Windows 和 macOS、Chromium 以外的浏览器（Firefox、Safari、移动浏览器）、
+不同引擎版本的对等端互连、丢包、中继中断、三个以上的对等端，以及长时间连接。
+这些结果只说明单台电脑上的行为，不能说明处于不同网络的玩家能以多高的比例连接成功。
 要在你自己的环境中确认，请在连接不同网络的两台设备上打开教程。</p>
 
 <h2 id="see-it-in-use">使用实例</h2>
@@ -144,6 +145,7 @@ MistLib 处于 beta 阶段，API 尚未稳定。Unity 包为实验版。
 以及如何确认第一次消息交换。
 不使用浏览器确认两个对等端时，运行 mistlib-examples 中的两个 Python 对等端
 （先执行 <code>just fetch 0.8.0-beta.6</code>，再在两个进程中运行 <code>cli_client.py --remote-relays</code>）。
+<code>--remote-relays</code> 使用公共 Nostr 中继，不在已测量的范围内。
 要让代理调用正在运行的浏览器应用的功能，请通过 mistlib-mcp 将应用与
 <a href="https://github.com/tik-choco/mistl/blob/main/docs/mcp.md">mistl 的 MCP 网关</a>配对。</p>
 

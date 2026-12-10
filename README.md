@@ -32,6 +32,16 @@ The `check` workflow runs the last command on every push to `develop` or `main`,
 Monday, so a release in another repository that makes a pin stale shows up as a failed run. Links to `mistlib` files
 that exist only on its `develop` branch fail until mistlib publishes them to `main`; publish this site after that.
 
+## Before publishing
+
+Check these before merging `develop` to `main`:
+
+- `python3 scripts/check_docs.py --links` passes with no 404s. As of 2026-12-10, `COMPATIBILITY.md`, `CONNECTIVITY.md`, `llms.txt` and `skills/README.md` exist only on mistlib's `develop` branch and must reach `main` first.
+- Linked README anchors exist on the linked branch; `check_docs.py` does not check external anchors. As of 2026-12-10, `mistlib-unity` `#which-mistlib-package` exists only on its `develop` branch.
+- Pinned versions match published packages (`check_docs.py` checks this) and the hosted tutorial loads the same pair.
+- Every result in "What has been tested" names its source report and what it does not cover; fixes on `develop` branches are labelled unreleased and updated or removed once released.
+- The first-time path (tutorial on two tabs, then two devices) works using `main` branches and published packages only, without `develop` checkouts.
+
 ## Deploy
 
 GitHub Pages serves `docs/` on `main` (setting: Deploy from a branch, `main`, `/docs`), so merging to `main`

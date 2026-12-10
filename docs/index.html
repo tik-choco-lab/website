@@ -86,29 +86,31 @@ and the wrappers and samples (<a href="https://github.com/tik-choco-lab/mistlib-
 
 <h2 id="what-has-been-tested">What has been tested</h2>
 <p>We publish measurements together with what they do not cover.</p>
-<p><strong>Reconnection on one machine (2026-12-10).</strong>
-<a href="https://github.com/tik-choco/mistl">mistl</a>, a command-line app built on MistLib's native Rust engine,
-measured two of its processes on one Linux computer.
-Signaling used a relay on the same computer, without STUN or TURN, in 10 trials per item.</p>
-<div class="table">
-<table>
-<thead>
-<tr><th>Item</th><th>Before the fix</th><th>After the fix (median)</th></tr>
-</thead>
-<tbody>
-<tr><td>Message flow resumes after a normal restart of one peer</td><td>about 29 s</td><td>0.11 s</td></tr>
-<tr><td>Message flow resumes after turning one peer's network off and on</td><td>about 24 s</td><td>0.11 s</td></tr>
-<tr><td>Message flow resumes after one peer is force-killed and restarted</td><td>about 11 s (9 of 10 succeeded)</td><td>about 11 s (10 of 10)</td></tr>
-</tbody>
-</table>
-</div>
-<p>First connection took about 1 s, and all 200 test messages were delivered.
-The fix is on mistl's <code>develop</code> branch (commit <code>ec15d20</code>) and is not in a mistl release yet.
-See the <a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">full report</a>.</p>
-<p><strong>Not tested yet:</strong> the Web and Unity SDKs, two computers, home routers and NAT traversal, TURN,
-public Nostr relays, Windows and macOS, more than two peers, and long sessions.
-These results show that recovery after a restart works on one computer.
-They do not show how often players on different networks connect.
+<p><strong>Engine check on one machine (2026-12-10).</strong>
+<a href="https://github.com/tik-choco-lab/mistlib">mistlib</a> measured two peers on one Linux (x86_64) computer:
+a browser peer (headless Chromium running the engine Wasm) and a native peer (the release library via Python, using the same C ABI as the Unity wrappers).
+All four pairs (native–native, browser–browser, browser–native, native–browser) ran on released versions <code>0.8.0-beta.6</code> and <code>0.7.3</code> (and <code>0.7.1</code> native only),
+with 10 trials per version and pair.
+Signaling used a Nostr relay on the same computer with no STUN or TURN, so no packet left the machine.
+Each trial checked first connection, 16 messages each way (contents and order), leave and rejoin, restart under the same node ID, and crash detection.</p>
+<ul>
+<li>All 910 attempted steps passed (910 of 910).</li>
+<li>On <code>0.8.0-beta.6</code>, median first connection was about 0.5–0.6 s between browsers or between browser and native, and about 1.6 s when the native peer made the offer (native–browser).</li>
+<li>In every released version (<code>0.7.1</code>, <code>0.7.3</code>, <code>0.8.0-beta.6</code>), after a peer leaves and rejoins a room or restarts under the same node ID, the first messages to it arrive 8–9 s late. <code>PeerConnected</code> fires first, so an app that sends on <code>PeerConnected</code> sees this delay. Workaround: use a new node ID for each join. Fixes are on mistlib's <code>develop</code> branch and not in a release yet (with them, delivery after rejoin is 3–50 ms).</li>
+<li>A peer that crashes and does not come back is reported as <code>PeerDisconnected</code> after 8–14 s.</li>
+</ul>
+<p>See the <a href="https://github.com/tik-choco-lab/mistlib/blob/main/CONNECTIVITY.md">full results</a>.</p>
+<p><strong>Separate app measurement (mistl).</strong>
+<a href="https://github.com/tik-choco/mistl">mistl</a>, a command-line app built on the native engine,
+measured reconnection between two of its daemons on one machine on its <code>develop</code> branch (commit <code>ec15d20</code>, not released yet):
+median time went from about 29 s to 0.11 s after a graceful restart, and from about 24 s to 0.11 s after turning the network off and on.
+This measures mistl's own authentication and acknowledgement layer, not the MistLib SDK.
+See the <a href="https://github.com/tik-choco/mistl/blob/develop/docs/connect-eval.md">mistl report</a>.</p>
+<p><strong>Not tested yet:</strong> the <code>@tik-choco/mistlib-web</code> wrapper (the engine Wasm was tested, not the wrapper),
+the Unity packages (Unity Editor and Player), two computers, home routers and NAT traversal, STUN or TURN,
+public Nostr relays, Windows and macOS, browsers other than Chromium (Firefox, Safari, mobile browsers),
+peers on different engine versions, packet loss, relay outages, more than two peers, and long sessions.
+These results show behaviour on one computer, not how often players on different networks connect.
 To check your own conditions, run the tutorial on two devices on different networks.</p>
 
 <h2 id="see-it-in-use">See it in use</h2>
@@ -145,6 +147,7 @@ install commands, pinned versions and links. The engine's own
 the Unity choice, and how to check a first exchange.
 To check two peers without a browser, run two Python peers from mistlib-examples
 (<code>just fetch 0.8.0-beta.6</code>, then <code>cli_client.py --remote-relays</code> in two processes).
+<code>--remote-relays</code> uses public Nostr relays, which are outside the measured scope.
 To let an agent call functions of a running browser app, pair the app with
 <a href="https://github.com/tik-choco/mistl/blob/main/docs/mcp.md">mistl's MCP gateway</a> through mistlib-mcp.</p>
 
